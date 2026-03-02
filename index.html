@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSS - SUPREME DATABASE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: #020617; color: white; font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); border: 1px solid rgba(51, 65, 85, 1); border-radius: 24px; }
+        .tab-content { display: none; }
+        .active { display: block; }
+        input, textarea { background: #0f172a !important; border: 1px solid #1e293b !important; color: white !important; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-in { animation: fadeIn 0.4s ease forwards; }
+    </style>
+</head>
+<body class="p-4 max-w-md mx-auto pb-24">
+
+    <header class="flex justify-between items-center p-4 glass mb-6 sticky top-4 z-50 shadow-2xl">
+        <div class="flex items-center gap-3">
+            <img src="https://image2url.com/r2/default/images/1771594263411-101529ae-f253-4b02-a479-b0993ada9260.png" class="w-10 h-10 object-contain">
+            <div>
+                <h1 class="font-black text-sky-500 uppercase text-[12px] italic leading-none">FSS GLOBAL HUB</h1>
+                <p class="text-[8px] text-slate-400 font-bold tracking-tight mt-1 uppercase">Organisasi Roleplay Negara Fiksi</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex gap-1 mb-8">
+        <button onclick="buka('mil')" class="flex-1 py-3 bg-slate-900 border border-yellow-900/50 rounded-xl text-[9px] font-black text-yellow-500 uppercase hover:bg-yellow-950 transition">MILITARY</button>
+        <button onclick="buka('eco')" class="flex-1 py-3 bg-slate-900 border border-emerald-900/50 rounded-xl text-[9px] font-black text-emerald-500 uppercase hover:bg-emerald-950 transition">ECONOMY</button>
+        <button onclick="buka('news')" class="flex-1 py-3 bg-slate-900 border border-red-900/50 rounded-xl text-[9px] font-black text-red-500 uppercase hover:bg-red-950 transition">NEWS FEED</button>
+    </div>
+
+    <div id="mil" class="tab-content active glass p-5 mb-10 border-l-4 border-yellow-500">
+        <h3 class="text-yellow-500 font-black mb-4 uppercase text-xs italic">⚔️ Defense Input</h3>
+        <div class="space-y-3 text-[11px]">
+            <input id="mNeg" type="text" placeholder="Nama Negara" class="w-full p-3 rounded-xl outline-none">
+            <input id="mFlag" type="text" placeholder="URL Link Bendera" class="w-full p-3 rounded-xl outline-none">
+            <div class="grid grid-cols-2 gap-2">
+                <input id="mArmy" type="number" placeholder="Active Army" class="p-3 rounded-xl outline-none">
+                <input id="mNavy" type="number" placeholder="Active Navy" class="p-3 rounded-xl outline-none">
+                <input id="mAir" type="number" placeholder="Active Air Force" class="p-3 rounded-xl outline-none">
+                <input id="mRes" type="number" placeholder="Reserve" class="p-3 rounded-xl outline-none">
+            </div>
+            <textarea id="mEquip" placeholder="Equipment List..." class="w-full p-3 rounded-xl outline-none h-16"></textarea>
+            <button onclick="simpan('MILITER')" id="btnMil" class="w-full bg-yellow-600 py-3 rounded-xl font-black uppercase text-[10px] shadow-lg">UPDATE MILITARY INDEX</button>
+        </div>
+    </div>
+
+    <div id="eco" class="tab-content glass p-5 mb-10 border-l-4 border-emerald-500">
+        <h3 class="text-emerald-500 font-black mb-4 uppercase text-xs italic">💰 Economy Input</h3>
+        <div class="space-y-3 text-[11px]">
+            <input id="eNeg" type="text" placeholder="Nama Negara" class="w-full p-3 rounded-xl outline-none">
+            <input id="eFlag" type="text" placeholder="URL Link Bendera" class="w-full p-3 rounded-xl outline-none">
+            <input id="eGdp" type="number" placeholder="GDP Nominal ($B)" class="w-full p-3 rounded-xl outline-none">
+            <input id="eCap" type="number" placeholder="Per Capita (USD)" class="w-full p-3 rounded-xl outline-none">
+            <button onclick="simpan('EKONOMI')" id="btnEco" class="w-full bg-emerald-600 py-3 rounded-xl font-black uppercase text-[10px] shadow-lg">UPDATE ECONOMY</button>
+        </div>
+    </div>
+
+    <div id="news" class="tab-content glass p-5 mb-10 border-l-4 border-red-500">
+        <h3 class="text-red-500 font-black mb-4 uppercase text-xs italic">📰 World News</h3>
+        <div class="space-y-3 text-[11px]">
+            <input id="nNeg" type="text" placeholder="Negara" class="w-full p-3 rounded-xl outline-none">
+            <input id="nImg" type="text" placeholder="URL Link Gambar" class="w-full p-3 rounded-xl outline-none">
+            <input id="nTitle" type="text" placeholder="Judul Berita" class="w-full p-3 rounded-xl outline-none">
+            <textarea id="nBody" placeholder="Isi Berita..." class="w-full p-3 rounded-xl outline-none h-20"></textarea>
+            <button onclick="simpan('BERITA')" id="btnNews" class="w-full bg-red-600 py-3 rounded-xl font-black uppercase text-[10px] shadow-lg">BROADCAST NEWS</button>
+        </div>
+    </div>
+
+    <div class="space-y-10">
+        <div>
+            <h2 class="text-[10px] font-black text-yellow-500 uppercase tracking-widest mb-4 border-l-4 border-yellow-600 pl-3">Military Index</h2>
+            <div id="milList" class="space-y-4"></div>
+        </div>
+        <div>
+            <h2 class="text-[10px] font-black text-emerald-500 uppercase tracking-widest mb-4 border-l-4 border-emerald-600 pl-3">Economy Ranking</h2>
+            <div id="ecoList" class="space-y-4"></div>
+        </div>
+        <div>
+            <h2 class="text-[10px] font-black text-red-500 uppercase tracking-widest mb-4 border-l-4 border-red-600 pl-3">Global News</h2>
+            <div id="newsFeed" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "https://65d63f04dc74654018aa7285.mockapi.io/fss/globaldata";
+
+        function buka(id) {
+            document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+        }
+
+        async function muatData() {
+            try {
+                const res = await fetch(API_URL);
+                const db = await res.json();
+                
+                const milList = document.getElementById('milList');
+                const ecoList = document.getElementById('ecoList');
+                const newsFeed = document.getElementById('newsFeed');
+
+                milList.innerHTML = ""; ecoList.innerHTML = ""; newsFeed.innerHTML = "";
+
+                db.reverse().forEach(i => {
+                    if(i.t === 'MILITER') {
+                        milList.innerHTML += `
+                        <div class="glass p-4 border-r-4 border-yellow-500 animate-in">
+                            <div class="flex items-center gap-2 mb-2 border-b border-slate-800 pb-2">
+                                <img src="${i.b}" class="w-8 h-5 object-cover rounded">
+                                <h4 class="font-black text-[10px] uppercase">${i.n}</h4>
+                                <span class="ml-auto text-sky-400 font-black text-[10px]">TIER ${i.tier}</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-1 text-[8px] text-slate-500 uppercase font-mono">
+                                <span>Army: ${i.army}</span><span>Navy: ${i.navy}</span>
+                                <span>Air: ${i.air}</span><span>Res: ${i.res}</span>
+                            </div>
+                            <div class="mt-2 text-center bg-yellow-900/20 py-1 rounded text-yellow-500 font-black text-[10px]">INDEX: ${i.score}</div>
+                        </div>`;
+                    } else if(i.t === 'EKONOMI') {
+                        ecoList.innerHTML += `
+                        <div class="glass p-4 border-r-4 border-emerald-500 animate-in">
+                            <div class="flex items-center gap-3 mb-1 font-black text-[11px] uppercase">
+                                <img src="${i.b}" class="w-8 h-5 object-cover rounded"> ${i.n}
+                            </div>
+                            <p class="text-[9px] text-slate-400">GDP: $${i.gdp}B | Per Capita: $${i.cap}</p>
+                        </div>`;
+                    } else if(i.t === 'BERITA') {
+                        newsFeed.innerHTML += `
+                        <div class="glass overflow-hidden animate-in border border-slate-800 shadow-2xl">
+                            <img src="${i.img}" class="w-full h-32 object-cover opacity-80">
+                            <div class="p-4">
+                                <div class="flex justify-between mb-2 text-[8px] font-black uppercase italic">
+                                    <span class="text-red-500">${i.n} NEWS</span><span class="text-slate-600">${i.time}</span>
+                                </div>
+                                <h4 class="font-bold text-xs mb-1">${i.judul}</h4>
+                                <p class="text-[10px] text-slate-400 italic leading-relaxed">"${i.isi}"</p>
+                            </div>
+                        </div>`;
+                    }
+                });
+            } catch (e) { console.log("Gagal muat."); }
+        }
+
+        async function simpan(tipe) {
+            const btn = event.target; btn.disabled = true; btn.innerText = "SENDING...";
+
+            let data = { t: tipe, time: new Date().toLocaleTimeString() };
+            if(tipe === 'MILITER') {
+                const a = parseInt(document.getElementById('mArmy').value) || 0;
+                const n = parseInt(document.getElementById('mNavy').value) || 0;
+                const f = parseInt(document.getElementById('mAir').value) || 0;
+                const r = parseInt(document.getElementById('mRes').value) || 0;
+                const sc = (a + n + f) + (r * 0.5);
+                data.n = document.getElementById('mNeg').value;
+                data.b = document.getElementById('mFlag').value;
+                data.army = a.toLocaleString(); data.navy = n.toLocaleString(); 
+                data.air = f.toLocaleString(); data.res = r.toLocaleString();
+                data.score = sc.toLocaleString();
+                data.tier = sc > 1000000 ? "S+" : sc > 500000 ? "A" : "B";
+            } else if(tipe === 'EKONOMI') {
+                data.n = document.getElementById('eNeg').value;
+                data.b = document.getElementById('eFlag').value;
+                data.gdp = document.getElementById('eGdp').value;
+                data.cap = parseInt(document.getElementById('eCap').value).toLocaleString();
+            } else if(tipe === 'BERITA') {
+                data.n = document.getElementById('nNeg').value;
+                data.img = document.getElementById('nImg').value;
+                data.judul = document.getElementById('nTitle').value;
+                data.isi = document.getElementById('nBody').value;
+            }
+
+            await fetch(API_URL, {
+                method: 'POST', headers: {'content-type':'application/json'},
+                body: JSON.stringify(data)
+            });
+            location.reload();
+        }
+
+        window.onload = muatData;
+    </script>
+</body>
+</html>
